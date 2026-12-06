@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Make your profile card</h1>
+  <p class="lead">Fill in your details and we'll build the card.</p>
+
+  <form method="POST" action="{{ url_for('home') }}" novalidate>
+    <div class="field {% if errors.name %}has-error{% endif %}">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" maxlength="60" required
+             value="{{ form.name or '' }}" placeholder="Ada Lovelace">
+      {% if errors.name %}<p class="error">{{ errors.name }}</p>{% endif %}
+    </div>
+
+    <div class="field {% if errors.bio %}has-error{% endif %}">
+      <label for="bio">Bio</label>
+      <textarea id="bio" name="bio" rows="4" maxlength="300"
+                placeholder="Mathematician and the first computer programmer.">{{ form.bio or '' }}</textarea>
+      {% if errors.bio %}<p class="error">{{ errors.bio }}</p>{% endif %}
+    </div>
+
+    <div class="field {% if errors.image_url %}has-error{% endif %}">
+      <label for="image_url">Image URL</label>
+      <input id="image_url" name="image_url" type="url"
+             value="{{ form.image_url or '' }}" placeholder="https://example.com/photo.jpg">
+      <p class="hint">Optional. We'll show your initials if there's no image.</p>
+      {% if errors.image_url %}<p class="error">{{ errors.image_url }}</p>{% endif %}
+    </div>
+
+    <button type="submit" class="btn">Create card</button>
+  </form>
+</section>
+{% endblock %}

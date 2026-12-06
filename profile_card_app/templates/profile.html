@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.name }} | Profile Card{% endblock %}
+
+{% block content %}
+<article class="card">
+  <div class="avatar">
+    <span class="initials">{{ profile.initials }}</span>
+    {% if profile.image_url %}
+      <img src="{{ profile.image_url }}" alt="Photo of {{ profile.name }}"
+           referrerpolicy="no-referrer" onerror="this.remove()">
+    {% endif %}
+  </div>
+  <h1>{{ profile.name }}</h1>
+  <p class="bio">{{ profile.bio }}</p>
+</article>
+
+<p class="back"><a href="{{ url_for('home') }}">Make another card</a></p>
+{% endblock %}
